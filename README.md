@@ -18,10 +18,13 @@ npm install @jaco-tech/dsh-web-fetch-crw
 Requires DeepSeek Harness 0.3.0-rc.2. Compatibility is declared through
 `engines.dsh` (`>=0.3.0-rc.2 <0.3.1-0`), which DSH's app-boot checks first: when that
 field is present every `peerDependencies` entry is ignored for the compatibility decision.
-The range admits every 0.3.0 prerelease and the 0.3.0 final and requires a new release once
-upstream moves to another tuple (0.3.1.x, 0.4.x); the `-0` bound is what lets prereleases
-match. The tested dev dependency set pins `@deepseek-ai/dsh` and `@deepseek-ai/dsh-web`
-exactly at `0.3.0-rc.2`.
+The range admits `0.3.0-rc.2` and the later 0.3.0 prereleases through the 0.3.0 final
+(`0.3.0-rc.1` and earlier are outside the range) and requires a new release once upstream
+moves to another tuple (0.3.1.x, 0.4.x); the `-0` upper bound is what excludes 0.3.1
+prereleases. That range is the DSH loader's compatibility decision only: npm still enforces
+the exact `@deepseek-ai/dsh-web` peer in `peerDependencies` independently when installing.
+The tested dev dependency set pins `@deepseek-ai/dsh` and `@deepseek-ai/dsh-web` exactly at
+`0.3.0-rc.2`.
 `@deepseek-ai/cordis` is the deliberate exception: like the first-party DSH web plugins,
 this package declares the compatible patch range `~4.2.0`. A consumer lockfile could in
 principle resolve a different 4.2.x cordis patch and create a second framework copy; this
